@@ -1,3 +1,5 @@
+const maintenance = process.env.MAINTENANCE_MODE === 'true';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // images: {
@@ -24,7 +26,9 @@ const nextConfig = {
   //     }
   //   ],
   images: {
-    remotePatterns: [
+    // The built-in optimizer can handle requests independently of middleware.
+    unoptimized: maintenance,
+    remotePatterns: maintenance ? [] : [
       {
         protocol: 'https',
         hostname: '**', // 모든 도메인 허용
